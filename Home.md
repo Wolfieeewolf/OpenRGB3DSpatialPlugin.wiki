@@ -2,7 +2,6 @@
 
 Plugin for [OpenRGB](https://openrgb.org/) that drives lighting from a **3D layout** — devices and surfaces in a room, not only strip order.
 
-This wiki is the browsable guide (similar idea to the [OpenRGB Wiki](https://gitlab.com/OpenRGBDevelopers/OpenRGB-Wiki)).  
 **Contracts that ship with the code** stay in the repo under [`Documentation/`](https://github.com/Wolfieeewolf/OpenRGB3DSpatialPlugin/tree/main/Documentation). If wiki and repo disagree, **trust the repo**.
 
 Alpha. Uneven. Shared so others can try it, break it, or extend it.

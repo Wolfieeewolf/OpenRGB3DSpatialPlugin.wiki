@@ -16,14 +16,12 @@ Named RoomGrid anchors (e.g. where you stand). Effects resolve origins via `GetR
 
 ## Display planes
 
-Physical size in **mm**; pose in grid units. Screen Mirror maps LEDs with 3D rays from the plane (`SpatialMapToScreen`). Capture stays on CPU; room fields often use GPU volume atlases.
+Physical size in **mm**; pose in grid units. Screen Mirror maps LEDs with **`SpatialMapToScreen`** (outside / convex sphere UV in plane-local space — see [Screen Mirror](Screen-Mirror)). Capture stays on CPU; room fields often use GPU volume atlases.
 
 ## Viewport
 
-OpenGL **4.1 Core** room view (`LEDViewport3D`). Room box dimensions are mm in UI, drawn using grid scale. Expect DPI / thin-line quirks — still evolving.
+OpenGL **4.1 Core** room view (`LEDViewport3D`). Room box dimensions are mm in UI, drawn using grid scale. Expect some DPI / thin-line quirks.
 
 ## Zones
 
-`ZoneGrid3D` can build per-zone `GridContext3D` pairs using the same `grid_scale_mm` as the layout. Zone centroids / anchors are grid units.
-
-Next: [Effects Overview](Effects-Overview)
+Capture zones and related UI feed Screen Mirror / plane workflows. Prefer the three-ways pattern for add/remove (button, keyboard, menu).

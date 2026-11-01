@@ -1,1 +1,1 @@
-Alpha plugin · [Repo](https://github.com/Wolfieeewolf/OpenRGB3DSpatialPlugin) · Contracts in [`Documentation/`](https://github.com/Wolfieeewolf/OpenRGB3DSpatialPlugin/tree/main/Documentation)
+Alpha plugin · [Repo](https://github.com/Wolfieeewolf/OpenRGB3DSpatialPlugin) · [Presets](https://github.com/Wolfieeewolf/OpenRGB3DSpatialPresets) · Contracts in [`Documentation/`](https://github.com/Wolfieeewolf/OpenRGB3DSpatialPlugin/tree/main/Documentation)

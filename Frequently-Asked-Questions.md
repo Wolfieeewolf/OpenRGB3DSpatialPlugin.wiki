@@ -16,6 +16,11 @@ scripts/install-linux-user.sh
 
 Host plugins do not load inside Flatpak. Use the Flatpak extension (`scripts/build-flatpak-plugin.sh` / `flatpak/`).
 
+## The Effect Library looks empty
+
+The DLL ships **no looks**. Install [OpenRGB3DSpatialPresets](https://github.com/Wolfieeewolf/OpenRGB3DSpatialPresets) into  
+`<OpenRGB config>/plugins/settings/OpenRGB3DSpatialPlugin/` and restart.
+
 ## Effects look wrong / too big / clipped
 
 - Confirm **manual room size** (mm) matches your physical desk/room, or use auto AABB.
@@ -24,16 +29,10 @@ Host plugins do not load inside Flatpak. Use the Flatpak extension (`scripts/bui
 
 ## Screen Mirror is blank or wrong
 
-Plane size/pose, capture source, and HDR/compositor quirks all matter. Capture is CPU; mapping uses the display plane. Still experimental on some setups.
-
-## Reactive doesn’t light the key I pressed
-
-Reactive matches OpenRGB **LED names** on the layout (keyboard / mouse / gamepad). Privacy: no key logging. Unnamed or oddly named LEDs may miss. Gamepad uses XInput.
-
-## Minecraft Room Ambilight is shifted up/down
-
-Reference point and mod sample at **eye height**, not feet. See [Minecraft Bridge](Minecraft-Bridge).
+- Plane size/pose, capture source, and Reach first — see [Screen Mirror](Screen-Mirror).
+- “Sucking into the screen” on tunnel clips is the known convex-UV trade-off, not a missing depth hack.
+- Calibration overlay upside-down does not always mean LED UVs are flipped.
 
 ## Where do I report bugs?
 
-[GitHub Issues](https://github.com/Wolfieeewolf/OpenRGB3DSpatialPlugin/issues) — include OpenRGB version, plugin version, OS, and steps.
+GitHub issues with OpenRGB version, plugin build, OS, and steps. “It doesn’t work” without that may get closed.

@@ -1,38 +1,52 @@
 # Frequently Asked Questions
 
-## Why is the plugin missing or incompatible?
+## Windows: the plugin doesn't show up in OpenRGB
 
-OpenRGB must be **1.0** (Plugin API **5**) and the plugin must be built against the **same Qt major.minor** as the host. Check **Information → Software Info**. Qt5 hosts are not supported.
+Almost always: **missing Qt DLLs**. Stock OpenRGB 1.0 doesn't ship `Qt6Network.dll` or `Qt6OpenGLWidgets.dll`. Download both from the [release page](https://github.com/Wolfieeewolf/OpenRGB3DSpatialPlugin/releases/latest) and put them next to `OpenRGB.exe`, then restart.
 
-## I installed the Linux `.so` and nothing works on Arch / CachyOS / Fedora
+Also check OpenRGB is **1.0** with **Qt 6** (**Information → Software Info**). Qt5 / older builds aren't supported.
 
-Pipeline `.so` files are meant for **AppImage / Debian pipeline** OpenRGB. Distro packages often use a newer system Qt. Rebuild:
+## I click Start and nothing happens / the Effect Library is empty
 
-```bash
-scripts/install-linux-user.sh
-```
+The plugin ships with **no effects**. Install the [presets](https://github.com/Wolfieeewolf/OpenRGB3DSpatialPresets) into the plugin folder — see [Getting Started → step 3](Getting-Started#3-install-the-effects-presets) — and restart OpenRGB.
 
-## Flatpak OpenRGB won’t load my `.so`
+If the library has effects but nothing lights up, check:
 
-Host plugins do not load inside Flatpak. Use the Flatpak extension (`scripts/build-flatpak-plugin.sh` / `flatpak/`).
+- You added a look to the stack (**Add to stack**) and it shows **[ON]**.
+- Your devices are in the 3D scene (**Setup → Add to 3D scene**). Devices that aren't placed don't receive effects.
+- The device sits inside the room / effect area. An effect anchored on the far wall may not reach a device at the other end.
 
-## The Effect Library looks empty
+## I can't move a device where I want
 
-The DLL ships **no looks**. Install [OpenRGB3DSpatialPresets](https://github.com/Wolfieeewolf/OpenRGB3DSpatialPresets) into  
-`<OpenRGB config>/plugins/settings/OpenRGB3DSpatialPlugin/` and restart.
+Check the gizmo mode — **click the sphere in the middle of the gizmo** to cycle move / rotate / scale, or press **W** for move. You can also type exact positions in the **Scene object** tab. See [Using the 3D View](Using-the-3D-View).
 
-## Effects look wrong / too big / clipped
+## This is really complicated
 
-- Confirm **manual room size** (mm) matches your physical desk/room, or use auto AABB.
-- Don’t change `grid_scale_mm` without redoing layout — it is mm per grid unit, not zoom.
-- Read [Spatial Math](Spatial-Math).
+It is — it's a 3D tool. The trick is to think of the view as **your real room** and copy your real setup into it. It's a one-time job; after that you just pick effects. [Getting Started](Getting-Started) walks through it.
+
+## Linux: I installed the `.so` and it doesn't work
+
+- The release `.so` targets the **OpenRGB AppImage**. Distro OpenRGB packages (Arch, CachyOS, Fedora…) often use a different Qt — rebuild with `scripts/install-linux-user.sh`.
+- **Flatpak OpenRGB can't load outside plugins.** Use the AppImage or distro package.
+- Linux has known issues beyond this. Please [report](https://github.com/Wolfieeewolf/OpenRGB3DSpatialPlugin/issues) your distro, desktop (X11 / Wayland), GPU, and what happens.
+
+## Effects look wrong, too big, or clipped
+
+- Make sure the **room size** (Grid Settings, in mm) matches your real room or desk.
+- Don't change `grid_scale_mm` after laying things out — it's millimetres per grid unit, not a zoom level.
+- Some effects are genuinely broken or don't show on the grid overlay yet. Try another to rule that out.
+- Technical details: [Spatial Math](Spatial-Math).
 
 ## Screen Mirror is blank or wrong
 
-- Plane size/pose, capture source, and Reach first — see [Screen Mirror](Screen-Mirror).
-- “Sucking into the screen” on tunnel clips is the known convex-UV trade-off, not a missing depth hack.
-- Calibration overlay upside-down does not always mean LED UVs are flipped.
+- You need a **Display Plane** (Object Creator) sized and placed like your monitor.
+- Check the capture source and **Reach** — see [Screen Mirror](Screen-Mirror).
+- Light "sucking into the screen" on tunnel-style clips is a known trade-off of how the mapping works, not a bug.
+
+## Is there an API so other plugins / apps can drive it?
+
+Not yet. Games can send data in over UDP (Minecraft mod, game wrappers), but there's no general public API.
 
 ## Where do I report bugs?
 
-GitHub issues with OpenRGB version, plugin build, OS, and steps. “It doesn’t work” without that may get closed.
+[GitHub issues](https://github.com/Wolfieeewolf/OpenRGB3DSpatialPlugin/issues). Include OS, OpenRGB version, plugin version, and the steps to reproduce — "it doesn't work" on its own is hard to act on.

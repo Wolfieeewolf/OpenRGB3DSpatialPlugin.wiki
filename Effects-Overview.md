@@ -1,5 +1,18 @@
 # Effects Overview
 
+## How effects work (plain version)
+
+Every LED has a real position in your room, worked out from real-world sizes (strips without a set spacing assume **10 mm** between LEDs).
+
+An effect is a rule that answers **"what colour should the light be at this spot, right now?"** The plugin asks that for every LED, every frame. Effects are mapped onto the **room**, not onto individual devices — so a wave moving left to right passes through your keyboard, case and wall strip in turn, as one continuous wave.
+
+The idea is adapted from [Pixelblaze LED mapping](https://electromage.com/docs/intro-to-mapping), scaled up to a whole room.
+
+- **Shader effects** (`.fs` files) get the position as a 0–1 fraction of the effect's area (0.5 = the effect's anchor) plus time, and return a colour.
+- **C++ effects** get the real position and the room bounds.
+
+All the looks come from the [presets pack](https://github.com/Wolfieeewolf/OpenRGB3DSpatialPresets) — the plugin itself is the player. The rest of this page is the technical detail.
+
 ## Stack model
 
 Effects are stack layers. Playback calls **`SpatialEffect3D::EvaluateColorGrid`** (not `CalculateColorGrid` directly) so shared sampling / quantization can apply.

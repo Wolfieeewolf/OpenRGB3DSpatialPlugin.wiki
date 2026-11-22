@@ -80,6 +80,7 @@ Checked every engine and shared effect file for: hand-rolled normalization, priv
 | --- | --- | --- |
 | `ApplySpatialSamplingQuantization` (Resolution slider) | Clamped positions into the room before snapping, so LEDs **outside** the box got lit | Snaps unclamped — outside stays outside (unlit) |
 | Strip colormap / Patterns | Kernel motion ran on wall time (ignored Speed); animated palettes cycled hue at a fixed rate (ignored Frequency) | Motion uses `GetMotionSeconds`; palette hue uses new `GetColorCycleSeconds` via `ResolveEffectStripKernelColor` |
+| Patterns (all engines) | Seven different recipes mixed the pattern with the effect's hue / value (pattern bands and animation were bent; one used Scale instead of Size); the grid overlay ignored patterns and showed the effect's plain colours (default red / blue); overlay kept only 4 colour stops | One rule: `ResolvePatternColor` × effect value. Overlay uploads the pattern strip + palette and applies the same rule; 8 colour stops |
 | FolderVolume `phase37` param | Advanced at Speed 0 | `GetMotionSeconds` |
 | FolderVolume depth finish | Radius used the uniform-scale box while the sample used the volume box | Uses `GetVolumeHalfExtents` |
 | Shader Field side walls (Left / Right, triplanar & cube X faces) | Mapped height to u → image rotated 90° vs front / back walls | `v` = up on every wall, `u` = viewer's right (left `1−z`, right `z`); labels now "Z–Y" |

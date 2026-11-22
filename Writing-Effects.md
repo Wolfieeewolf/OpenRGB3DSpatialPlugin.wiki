@@ -56,6 +56,10 @@ Subclass `SpatialEffect3D` and implement `CalculateColorGrid(x, y, z, time, grid
 - Time: `CalculateProgress(time)` / `GetMotionHz()` / `GetColorCycleHz()` — see [Effect Controls](Effect-Controls).
 - Need mm? `grid.grid_scale_mm` or `GridUnitsToMM`. Never a literal `10`.
 
+## Setting names
+
+A look's `slider:`, `combo:` and `pattern_key:` names are saved next to the built-in settings, so they must not reuse a built-in name (`speed`, `size`, `smoothing`, `edge_profile`, `offset_x`, ...). `scripts/smoke_presets.py` fails on a clash. Modes are saved by name: renaming one makes saved layers open on the first mode.
+
 ## Checklist before a PR
 
 - [ ] Speed 0 freezes motion; Frequency 0 freezes hue.

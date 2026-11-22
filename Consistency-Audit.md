@@ -114,3 +114,16 @@ Checked all `.fs` / `.kernel` / `.fx` / JSON against the plugin parsers: header 
 2. **No per-effect defaults.** Every look starts at Speed / Frequency / Detail = 0 (still, single colour), which is why many look flat until tweaked. Plan: a `defaults:` header key (e.g. `defaults: speed=60 detail=50 frequency=20`) applied when a look is first added (never over a saved profile), plus a **"Save as default"** action so settings tuned by eye can be written back into the preset file.
 3. **Shader Field extra sliders — done (2026-11-22):** header `slider:` lines for params beyond the first four now show as rows under Contrast / Hue (`LoadExtraParamSliders`), drive `u_params[4..7]`, and save per effect under `shader_extra` (profile round-trip like every other setting). Unsaved values fall back to the file's default.
 4. **Per-effect defaults — dropped** (decision 2026-11-22): OpenRGB profiles plus the plugin's own stack presets already store tuned settings. Follow-up: check those saves round-trip every engine's settings consistently.
+
+## Saves and OpenRGB profiles (2026-11-22)
+
+The plugin stores its layout and effect stack inside the OpenRGB profile, through OpenRGB's own hooks (`OnProfileAboutToLoad`, `OnProfileLoad`, `OnProfileSave`). Every engine's saved keys were compared with its loaded keys, including nested Audio, Minecraft, Screen Mirror, pattern and relay settings. Found by reading the code and fixed:
+
+| Problem | Now |
+| --- | --- |
+| A loaded profile never resumed playback | The profile stores `playing`; after a load it starts silently, waits for devices that attach late, and Stop cancels it |
+| A layer whose effect is not installed was dropped, then deleted by the next save (profile or any stack preset) | Kept as saved and written back at its position; removing the last layer clears it |
+| A failed save returned an empty object, which OpenRGB stores | Returns the last payload that saved or loaded without error |
+| Audio `smoothing` shared a key with the Output Smoothing slider | Audio uses `audio_smoothing` |
+| `breathing-sphere` combo shared `edge_profile` with the built-in Edge profile | `breathing_edge`; the presets smoke test rejects clashes |
+| Volume sliders and combos kept showing defaults after a load | Refreshed from the loaded values, without sending change signals |

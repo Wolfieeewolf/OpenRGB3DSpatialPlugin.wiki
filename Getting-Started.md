@@ -37,7 +37,8 @@ What's different on Linux for now:
 
 - **Audio effects** need `pactl` and `parec` — package `pulseaudio-utils` (Debian, Ubuntu, Fedora) or `libpulse` (Arch). They work with PulseAudio and PipeWire.
 - **Screen Mirror** needs an X11 session; Wayland doesn't allow screen grabbing yet.
-- **Reactive keyboard/mouse** and **Minecraft Room Ambilight** are Windows-only for now.
+- **Reactive keyboard/mouse** reads `/dev/input`, so your user must be in the `input` group: `sudo usermod -aG input $USER`, then log out and back in. Works on X11 and Wayland.
+- **Minecraft Room Ambilight** is Windows-only for now.
 
 > If something misbehaves, please [open an issue](https://github.com/Wolfieeewolf/OpenRGB3DSpatialPlugin/issues) with your distro, OpenRGB version, and what you saw.
 

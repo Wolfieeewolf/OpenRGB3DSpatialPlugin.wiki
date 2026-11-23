@@ -7,8 +7,8 @@ If you've used Blender or 3ds Max, this will feel familiar. The view only moves 
 | Do this | To |
 | --- | --- |
 | Right-drag | Orbit around the room |
-| Middle-drag | Pan |
-| Mouse wheel | Zoom |
+| Middle-drag, or Shift + right-drag (trackpads) | Pan |
+| Mouse wheel or trackpad pinch | Zoom |
 | Left-drag on empty floor | Slide the camera target along the floor |
 | **F** | Frame the selected object |
 | **Home** | Reset camera and room spin |

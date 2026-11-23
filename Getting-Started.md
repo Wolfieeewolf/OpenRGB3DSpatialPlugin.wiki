@@ -19,10 +19,11 @@ Download from the **[latest release](https://github.com/Wolfieeewolf/OpenRGB3DSp
 
 ### Linux
 
-1. Download `libOpenRGB3DSpatialPlugin.so`.
-2. OpenRGB → **Settings → Plugins → Install Plugin** → pick the `.so`. Restart OpenRGB.
+1. Download `libOpenRGB3DSpatialPlugin.so`, `libQt6Network.so.6` and `libQt6OpenGLWidgets.so.6`.
+2. Put the two `libQt6*.so.6` files in `~/.config/OpenRGB/plugins/` (the AppImage doesn't include them).
+3. OpenRGB → **Settings → Plugins → Install Plugin** → pick the `.so`. Restart OpenRGB.
 
-The release `.so` targets the **OpenRGB AppImage**. If you installed OpenRGB from your distro (Arch, CachyOS, Fedora…), its Qt may differ — build against it instead:
+The release `.so` targets the **OpenRGB AppImage**. If you installed OpenRGB from your distro (Arch, CachyOS, Fedora…), skip the two Qt files — its Qt may differ, so build against it instead:
 
 ```bash
 git clone --recurse-submodules https://github.com/Wolfieeewolf/OpenRGB3DSpatialPlugin.git
@@ -32,14 +33,28 @@ scripts/install-linux-user.sh
 
 **Flatpak OpenRGB can't load outside plugins** — use the AppImage or distro package.
 
-> Linux currently has more problems than Windows. If something misbehaves, please [open an issue](https://github.com/Wolfieeewolf/OpenRGB3DSpatialPlugin/issues) with your distro, OpenRGB version, and what you saw.
+What's different on Linux for now:
+
+- **Audio effects** need `pactl` and `parec` — package `pulseaudio-utils` (Debian, Ubuntu, Fedora) or `libpulse` (Arch). They work with PulseAudio and PipeWire.
+- **Screen Mirror** needs an X11 session; Wayland doesn't allow screen grabbing yet.
+- **Reactive keyboard/mouse** and **Minecraft Room Ambilight** are Windows-only for now.
+
+> If something misbehaves, please [open an issue](https://github.com/Wolfieeewolf/OpenRGB3DSpatialPlugin/issues) with your distro, OpenRGB version, and what you saw.
 
 ### macOS
 
-1. Download `libOpenRGB3DSpatialPlugin.dylib` (works on Apple Silicon and Intel).
-2. OpenRGB → **Settings → Plugins → Install Plugin**. Restart OpenRGB.
+macOS support is **experimental** — it builds, but hasn't been tested on a real Mac yet. Reports welcome.
 
-macOS hasn't been tested on real hardware yet — reports welcome.
+1. Download `libOpenRGB3DSpatialPlugin.dylib` (works on Apple Silicon and Intel) and `macOS-Qt-frameworks.zip`.
+2. Unzip the frameworks into `~/.config/OpenRGB/plugins/`.
+3. OpenRGB → **Settings → Plugins → Install Plugin** → pick the `.dylib`. Restart OpenRGB.
+
+What doesn't work on macOS:
+
+- **Audio effects** — OpenRGB doesn't ask macOS for audio permission, so no plugin can capture sound.
+- **Reactive keyboard/mouse** and **Minecraft Room Ambilight** are Windows-only for now.
+- **Screen Mirror** works once you allow OpenRGB under System Settings → Privacy & Security → Screen Recording.
+- Trackpad: **Shift + right-drag** pans the 3D view and **pinch** zooms.
 
 ## 3. Install the effects (presets)
 

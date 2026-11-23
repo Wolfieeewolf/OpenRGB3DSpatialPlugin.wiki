@@ -1,17 +1,15 @@
 # Effects Overview
 
-## How effects work (plain version)
+## How effects work
 
 Every LED has a real position in your room, worked out from real-world sizes (strips without a set spacing assume **10 mm** between LEDs).
 
 An effect is a rule that answers **"what colour should the light be at this spot, right now?"** The plugin asks that for every LED, every frame. Effects are mapped onto the **room**, not onto individual devices — so a wave moving left to right passes through your keyboard, case and wall strip in turn, as one continuous wave.
 
-The idea is adapted from [Pixelblaze LED mapping](https://electromage.com/docs/intro-to-mapping), scaled up to a whole room.
-
 - **Shader effects** (`.fs` files) get the position as a 0–1 fraction of the effect's area (0.5 = the effect's anchor) plus time, and return a colour.
 - **C++ effects** get the real position and the room bounds.
 
-All the looks come from the [presets pack](https://github.com/Wolfieeewolf/OpenRGB3DSpatialPresets) — the plugin itself is the player. The rest of this page is the technical detail.
+All effects come from the [presets pack](https://github.com/Wolfieeewolf/OpenRGB3DSpatialPresets); the plugin itself is the player. The rest of this page covers the technical detail.
 
 ## Stack model
 
@@ -49,7 +47,7 @@ UI: ranged numbers use spin-over-slider rows (`EffectSliderRow` / `EffectDoubleS
 - **Audio** — level, spectrum, strip viz, pulse (`AudioInputManager`)
 - **Shader Field** — 2D `spatialMain` atlas sampled onto surfaces
 - **Screen Mirror** — plane-mapped capture; see [Screen Mirror](Screen-Mirror)
-- **Reactive** — HID pulses from layout positions (no key logging)
+- **Reactive** — waves from key, mouse and gamepad presses at the device's position (presses are not stored)
 - **Actions / Triggers / Movie Sync** — timelines and OS / media hooks
 
 Full engine contract: [effects-engines.md](https://github.com/Wolfieeewolf/OpenRGB3DSpatialPlugin/blob/main/Documentation/effects-engines.md).

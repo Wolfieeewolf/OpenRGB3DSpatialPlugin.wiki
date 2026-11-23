@@ -44,7 +44,7 @@ What's different on Linux for now:
 
 ### macOS
 
-macOS support is **experimental** — it builds, but hasn't been tested on a real Mac yet. Reports welcome.
+macOS support is **experimental**: it builds, but has not yet been tested on a Mac. Reports are welcome.
 
 1. Download `libOpenRGB3DSpatialPlugin.dylib` (works on Apple Silicon and Intel) and `macOS-Qt-frameworks.zip`.
 2. Unzip the frameworks into `~/.config/OpenRGB/plugins/`.
@@ -59,7 +59,7 @@ What doesn't work on macOS:
 
 ## 3. Install the effects (presets)
 
-The plugin is just the engine — it ships with **no effects**. Without this step the **Effect Library is empty** and **Start all does nothing**.
+The plugin contains no effects of its own. Without this step the **Effect Library** is empty and **Start all** has nothing to play.
 
 1. Download [OpenRGB3DSpatialPresets](https://github.com/Wolfieeewolf/OpenRGB3DSpatialPresets) (green **Code → Download ZIP**, or `git clone`).
 2. Copy its folders (`effects/`, `controllers/`, `action-editor/`, `triggers/`, `movie-sync/`) into:
@@ -71,18 +71,18 @@ The plugin is just the engine — it ships with **no effects**. Without this ste
 
 3. Restart OpenRGB.
 
-Only need some of it? `effects/` is the important one. `controllers/` gives ready-made layouts for common devices.
+`effects/` is required. `controllers/` contains ready-made layouts for common devices; the other folders are optional.
 
 ## 4. Build your room (one-time setup)
 
-Picture the 3D view as **your real room**. The closer the layout matches reality, the better effects look — and once it's done you don't touch it again.
+The 3D view represents your real room. The closer the layout matches it, the better effects line up. This only needs to be done once.
 
 1. **Grid Settings** tab → set the room (or desk area) size in **millimetres**.
 2. **Setup** tab → **Available Controllers** → select a device → **Add to 3D scene**.
 3. Click the device in the 3D view and move it to where it really sits. See [Using the 3D View](Using-the-3D-View) for controls.
 4. Repeat for every device.
 
-**Tip:** for a PC case, make a **Custom Controller** in **Object Creator** with the fans / RAM / GPU inside it. Then you move the case and everything inside comes with it.
+**Tip:** for a PC case, create a **Custom Controller** in **Object Creator** with the fans, RAM and GPU inside it, so the parts move together with the case.
 
 ## 5. Play an effect
 

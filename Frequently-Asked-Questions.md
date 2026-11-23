@@ -20,21 +20,23 @@ If the library has effects but nothing lights up, check:
 
 Check the gizmo mode — **click the sphere in the middle of the gizmo** to cycle move / rotate / scale, or press **W** for move. You can also type exact positions in the **Scene object** tab. See [Using the 3D View](Using-the-3D-View).
 
-## This is really complicated
+## Where do I start with the layout?
 
-It is — it's a 3D tool. The trick is to think of the view as **your real room** and copy your real setup into it. It's a one-time job; after that you just pick effects. [Getting Started](Getting-Started) walks through it.
+Treat the 3D view as your real room and place each device where it actually is. The layout is set up once; after that, effects can be chosen and stacked freely. [Getting Started](Getting-Started) covers the steps.
 
 ## Linux: I installed the `.so` and it doesn't work
 
-- The release `.so` targets the **OpenRGB AppImage**. Distro OpenRGB packages (Arch, CachyOS, Fedora…) often use a different Qt — rebuild with `scripts/install-linux-user.sh`.
+- The release `.so` targets the **OpenRGB AppImage**, which also needs `libQt6Network.so.6` and `libQt6OpenGLWidgets.so.6` from the release page in `~/.config/OpenRGB/plugins/`.
+- Distro OpenRGB packages (Arch, CachyOS, Fedora…) often use a different Qt — rebuild with `scripts/install-linux-user.sh` instead, and don't add the two Qt files.
 - **Flatpak OpenRGB can't load outside plugins.** Use the AppImage or distro package.
-- Linux has known issues beyond this. Please [report](https://github.com/Wolfieeewolf/OpenRGB3DSpatialPlugin/issues) your distro, desktop (X11 / Wayland), GPU, and what happens.
+- No sound in audio effects? Install `pulseaudio-utils` (`libpulse` on Arch). Reactive doing nothing? Your user needs the `input` group — see [Getting Started](Getting-Started#linux).
+- Something else? Please [report](https://github.com/Wolfieeewolf/OpenRGB3DSpatialPlugin/issues) your distro, desktop (X11 / Wayland), GPU, and what happens.
 
 ## Effects look wrong, too big, or clipped
 
 - Make sure the **room size** (Grid Settings, in mm) matches your real room or desk.
 - Don't change `grid_scale_mm` after laying things out — it's millimetres per grid unit, not a zoom level.
-- Some effects are genuinely broken or don't show on the grid overlay yet. Try another to rule that out.
+- Some effects are still in development or not yet shown on the grid overlay. Trying another effect helps narrow it down.
 - Technical details: [Spatial Math](Spatial-Math).
 
 ## Screen Mirror is blank or wrong
@@ -49,4 +51,4 @@ Not yet. Games can send data in over UDP (Minecraft mod, game wrappers), but the
 
 ## Where do I report bugs?
 
-[GitHub issues](https://github.com/Wolfieeewolf/OpenRGB3DSpatialPlugin/issues). Include OS, OpenRGB version, plugin version, and the steps to reproduce — "it doesn't work" on its own is hard to act on.
+[GitHub issues](https://github.com/Wolfieeewolf/OpenRGB3DSpatialPlugin/issues). Please include your OS, OpenRGB version, plugin version, GPU, the steps to reproduce and the OpenRGB log.

@@ -13,7 +13,7 @@ This table is the consistency reference. "Space" refers to [Coordinate Spaces](C
 | **Media** | `effects/media/*.fs` | FolderVolume + `u_media` texture | Same as Volume | `GetEffectOriginGrid` | Same as Volume + GIF playback |
 | **Shader Field** | `effects/shader-field/*.fs` (`spatialMain`) | `engines/shader-field` | Origin-local (`SampleVolumeLocalUv01`) → 2D projection | `GetEffectOriginGrid` | `u_time` = Speed-scaled seconds; `u_params[4..7]` from header slider defaults |
 | **Patterns** | `effects/patterns/*.kernel` | strip colormap (`shared/SpatialKernelColormap.h`) | Origin-local (same box as `SampleVolumeLocalUv01`), zoomed by Size | `GetEffectOriginGrid` | strip phase |
-| **Reactive** | — (codec) | `engines/reactive` | Distance from key position, grid units | key positions | own wave timing from `GetNormalizedSpeed()` |
+| **Reactive** | — (codec) | `engines/reactive` | Distance from key position, grid units | key positions | own wave timing from `GetSpeed01()` |
 | **Ambilight / Screen Mirror** | — (codec) | `engines/screen-mirror` | Plane UV (`SpatialMapToScreen`), **world** coords + bounds | display plane centre | wave speed in mm/ms |
 | **Game (Minecraft)** | — (codec) | `engines/game/Minecraft` | Telemetry around anchor | `GetEffectOriginGrid` | game-driven |
 | **Actions / Triggers / Movie Sync** | `.fx`, `*.action.json` | `engines/actions`, `volume-field` / `particle-field` / `ribbon-field` | RoomBox field clips: origin-local (`RoomGridFieldUv`, clip size = Scale). Device / track / sequence bounds: their own box by design | `ResolveClipOriginGrid` — anchor or reference point + offset % of half room | `u_time` = clip seconds × clip speed (= real seconds at speed 1) |

@@ -20,7 +20,7 @@ Open `OpenRGB3DSpatialPlugin.pro` in **Qt Creator** and Build (or `qmake` then `
 
 - Assimp (mesh import) builds into the build tree's `_deps/` on the first link. **Clean** keeps `_deps`; delete the build folder or run `scripts/build-assimp.* --clean` to force a rebuild.
 - Output: `release/OpenRGB3DSpatialPlugin.dll` (Windows), `libOpenRGB3DSpatialPlugin.so` (Linux), `libOpenRGB3DSpatialPlugin.dylib` (macOS).
-- Windows testing against stock OpenRGB 1.0 also needs `Qt6Network.dll` and `Qt6OpenGLWidgets.dll` next to `OpenRGB.exe`.
+- Testing against stock OpenRGB 1.0 also needs the two Qt modules it doesn't ship (Network and OpenGLWidgets): the DLLs next to `OpenRGB.exe` on Windows, the `.so.6` files next to the plugin for the Linux AppImage, the frameworks next to the plugin on macOS.
 - Distro-Qt Linux build + install into your user plugin folder: `scripts/install-linux-user.sh`.
 
 Switching branches that add/remove source files? Re-run **qmake** (Build → Run qmake) — the generated Makefile lists files explicitly.
@@ -30,7 +30,7 @@ Switching branches that add/remove source files? Re-run **qmake** (Build → Run
 | Workflow | When | Produces |
 | --- | --- | --- |
 | `.github/workflows/build.yml` | PRs and pushes to `main` | Windows `.dll`, Linux `.so`, macOS `.dylib` (artifacts) + presets smoke test |
-| `.github/workflows/release.yml` | `v*` tags (or manual run) | GitHub release with the `.dll` + 2 Qt DLLs, `.so`, universal `.dylib` |
+| `.github/workflows/release.yml` | `v*` tags (or manual run) | GitHub release with the plugin for each OS plus the Qt modules OpenRGB lacks (2 DLLs, 2 `.so.6`, a frameworks zip) |
 | `.gitlab-ci.yml` | GitLab mirror (OpenRGB org runners) | Same three binaries |
 
 Upstream OpenRGB build basics: `OpenRGB/Documentation/Compiling.md` (submodule).

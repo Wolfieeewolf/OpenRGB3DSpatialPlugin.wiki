@@ -1,6 +1,6 @@
 # Minecraft Bridge
 
-Maps **RoomGrid** into Minecraft sample space. Full contract: [SpatialMeasurement.md](https://github.com/Wolfieeewolf/OpenRGB3DSpatialPlugin/blob/main/Documentation/SpatialMeasurement.md). Plugin-internal mm/grid rules stay in [Spatial Math](Spatial-Math) — do not invent a second unit story here.
+Maps **RoomGrid** into Minecraft sample space. Full contract: [SpatialMeasurement.md](https://github.com/Wolfieeewolf/OpenRGB3DSpatialPlugin/blob/main/Documentation/SpatialMeasurement.md). Plugin mm / grid unit rules are in [Spatial Math](Spatial-Math); the bridge uses the same units.
 
 ## Spaces (do not mix)
 

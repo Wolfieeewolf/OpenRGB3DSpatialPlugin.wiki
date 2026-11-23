@@ -1,14 +1,14 @@
 # OpenRGB 3D Spatial Plugin Wiki
 
-A plugin for [OpenRGB](https://openrgb.org/) that lights your setup **as a 3D room**. You place each RGB device where it really sits, and effects play across the whole room — a wave rolls through your keyboard, PC case and wall strip as one, your screen spills onto the walls, Minecraft lights the ceiling when you're under a pink tree.
+A plugin for [OpenRGB](https://openrgb.org/) that treats your RGB devices as one 3D room. Each device is placed at its real position, and effects are calculated for the room as a whole, so a wave travels through the keyboard, PC case and wall strips as one.
 
-> **Status:** personal-project alpha. Good on **Windows**, **Linux has known problems**, **macOS untested**. Some effects and UI are rough.
+> **Status:** alpha. Tested on Windows; Linux is supported with less testing; macOS builds are experimental and untested.
 
 ## Start here
 
 | Page | What it covers |
 | --- | --- |
-| [Getting Started](Getting-Started) | Install, the Windows Qt DLLs, presets, building your room, first effect |
+| [Getting Started](Getting-Started) | Installation, required Qt files, presets, room layout, first effect |
 | [Using the 3D View](Using-the-3D-View) | Camera, gizmo, keyboard shortcuts |
 | [Frequently Asked Questions](Frequently-Asked-Questions) | "It doesn't load", "Start does nothing", and more |
 | [Effects Overview](Effects-Overview) | How effects work and what kinds there are |

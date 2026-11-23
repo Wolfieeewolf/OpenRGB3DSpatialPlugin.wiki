@@ -25,7 +25,7 @@ Left-click a device (or display plane, reference point, …) to select it. A **g
 | **Y** | Skew |
 | **T** | Freeroam (drag anywhere) |
 
-- **Click the sphere in the middle of the gizmo** to cycle through the modes. If you can't drag something where you want, you're probably in the wrong mode.
+- **Click the sphere in the middle of the gizmo** to cycle through the modes. If an object will not move as expected, check the gizmo mode.
 - Drag a single arrow / ring to move or rotate along just that axis.
 - **Q** toggles **snap to grid**; rotation can snap to 15°.
 - **Esc** clears the selection. **Delete** / **Backspace** removes the selected device from the scene.

@@ -59,9 +59,9 @@ The Action fields (`volume-field`, `particle-field`, `ribbon-field`) play the **
 
 ## 5. Reactive speed — **documented exception**
 
-> **Decision:** Reactive already uses the shared Speed curve (`GetNormalizedSpeed`, the same one behind `GetMotionHz`). Its only difference is that Speed 0 gives the slowest ripple rather than freezing: ripples are a response to input, not ambient animation, so freezing them would make the effect do nothing. Original finding below.
+> **Decision:** Reactive uses the shared Speed curve as `GetSpeed01()` (the 0..1 form of the curve behind `GetMotionHz`). Its only difference is that Speed 0 gives the slowest ripple rather than freezing: ripples are a response to input, not ambient animation, so freezing them would make the effect do nothing. Original finding below.
 
-Reactive waves use `GetNormalizedSpeed()` into their own kinematics (`ComputeWaveKinematics`), not `GetMotionHz()`. Distances are grid units sized against the zone diagonal rather than an occupancy box. This is reasonable for key-press ripples, but Speed 100 won't feel like Speed 100 elsewhere.
+Reactive waves use `GetSpeed01()` into their own kinematics (`ComputeWaveKinematics`), not `GetMotionHz()`. Distances are grid units sized against the zone diagonal rather than an occupancy box. This is reasonable for key-press ripples, but Speed 100 won't feel like Speed 100 elsewhere.
 
 **Decision needed:** keep as a documented exception, or map Speed through `GetMotionHz()` so the same number means the same pace.
 

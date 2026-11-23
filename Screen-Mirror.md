@@ -24,4 +24,4 @@ Capture stays on the **CPU**; soft room fields elsewhere often use a GPU volume 
 - Blank: capture permission / wrong monitor / plane not in the active effect stack.
 - Upside-down preview only: check calibration overlay orientation (LED mapping may still be fine).
 - Far walls stay dark: raise Reach; confirm plane size/pose vs room mm.
-- Tunnel / suck on “into screen” shots: expected with convex mapping — not a bezel/depth bug to “fix” with hacks.
+- Light pulling inward on “into the screen” shots: expected with the convex mapping.
